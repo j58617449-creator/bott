@@ -1,0 +1,288 @@
+/* =============================================
+   CURROCHECK — style.css
+   ============================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;
+  --bg2:#f7f8fa;
+  --bg3:#eef0f5;
+  --border:#e2e5ec;
+  --border2:#cdd1db;
+  --text:#0d1117;
+  --text2:#4b5563;
+  --text3:#9ca3af;
+  --primary:#2563eb;
+  --primary-dark:#1d4ed8;
+  --primary-light:#eff6ff;
+  --accent:#059669;
+  --accent-light:#ecfdf5;
+  --danger:#dc2626;
+  --danger-light:#fef2f2;
+  --warning:#d97706;
+  --warning-light:#fffbeb;
+  --card-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04);
+  --card-shadow-hover:0 4px 12px rgba(0,0,0,.12),0 12px 32px rgba(0,0,0,.08);
+  --radius:12px;
+  --radius-sm:8px;
+  --radius-lg:16px;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;min-height:100vh}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---- UTILITIES ---- */
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.hidden{display:none!important}
+.text-muted{color:var(--text2);font-size:0.875rem}
+.gradient-text{background:linear-gradient(135deg,var(--primary),#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ---- NAVBAR ---- */
+.navbar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:64px}
+.nav-container{max-width:1200px;margin:0 auto;padding:0 1.5rem;height:100%;display:flex;align-items:center;gap:2rem}
+.nav-logo{font-size:1.1rem;font-weight:800;color:var(--primary)!important;text-decoration:none!important;display:flex;align-items:center;gap:6px;letter-spacing:-0.3px}
+.logo-icon{font-size:1rem}
+.nav-links{display:flex;gap:0.25rem;flex:1}
+.nav-link{padding:0.4rem 0.85rem;border-radius:var(--radius-sm);font-size:0.875rem;font-weight:500;color:var(--text2);text-decoration:none;transition:all 0.15s}
+.nav-link:hover,.nav-link.active{color:var(--primary);background:var(--primary-light);text-decoration:none}
+.nav-actions{display:flex;align-items:center;gap:0.5rem;margin-left:auto}
+.nav-auth,.nav-user{display:flex;align-items:center;gap:0.5rem}
+.user-btn{display:flex;align-items:center;gap:8px;padding:0.35rem 0.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:none;cursor:pointer;font-size:0.875rem;font-weight:500;color:var(--text);transition:all 0.15s}
+.user-btn:hover{border-color:var(--primary);color:var(--primary)}
+.user-avatar{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700}
+
+/* ---- BUTTONS ---- */
+.btn-primary{background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);padding:0.5rem 1.25rem;font-size:0.875rem;font-weight:600;cursor:pointer;transition:background 0.15s,transform 0.1s;font-family:inherit}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-primary:active{transform:scale(0.98)}
+.btn-ghost{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.5rem 1.25rem;font-size:0.875rem;font-weight:500;cursor:pointer;color:var(--text2);transition:all 0.15s;font-family:inherit}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn-outline{background:none;border:1.5px solid var(--primary);color:var(--primary);border-radius:var(--radius-sm);padding:0.45rem 1.1rem;font-size:0.875rem;font-weight:600;cursor:pointer;transition:all 0.15s;font-family:inherit}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-full{width:100%;padding:0.75rem;font-size:1rem}
+
+/* ---- HERO ---- */
+.hero{position:relative;padding:5rem 0 4rem;overflow:hidden;background:linear-gradient(160deg,#f0f4ff 0%,#fafafa 60%)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 0%,rgba(37,99,235,0.07),transparent);pointer-events:none}
+.hero-content{position:relative;text-align:center;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-block;background:var(--accent-light);color:var(--accent);border:1px solid #a7f3d0;padding:0.35rem 1rem;border-radius:99px;font-size:0.8rem;font-weight:600;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:1rem}
+.hero-sub{color:var(--text2);font-size:1.1rem;margin-bottom:2rem;font-weight:400}
+
+/* SEARCH BOX */
+.search-box{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);display:flex;align-items:center;box-shadow:var(--card-shadow);overflow:hidden;max-width:700px;margin:0 auto 1.5rem;transition:border-color 0.2s,box-shadow 0.2s}
+.search-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,99,235,0.1)}
+.search-main,.search-loc{display:flex;align-items:center;gap:8px;flex:1;padding:0 1rem}
+.search-icon{font-size:1.1rem;flex-shrink:0}
+.search-main input,.search-loc input{border:none;outline:none;font-size:0.95rem;font-family:inherit;width:100%;color:var(--text);background:transparent;padding:1rem 0}
+.search-divider{width:1px;height:36px;background:var(--border);flex-shrink:0}
+.search-btn{background:var(--primary);color:#fff;border:none;padding:0.85rem 1.75rem;font-size:0.9rem;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background 0.15s}
+.search-btn:hover{background:var(--primary-dark)}
+
+.hero-tags{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;justify-content:center}
+.tag-label{font-size:0.8rem;color:var(--text3);font-weight:500}
+.tag{background:#fff;border:1px solid var(--border);border-radius:99px;padding:0.3rem 0.85rem;font-size:0.8rem;font-weight:500;cursor:pointer;color:var(--text2);transition:all 0.15s;font-family:inherit}
+.tag:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+
+/* ---- STATS BAR ---- */
+.stats-bar{background:var(--primary);color:#fff;padding:1.25rem 0}
+.stats-inner{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+.stat{text-align:center}
+.stat span{display:block;font-size:1.75rem;font-weight:800;letter-spacing:-0.5px}
+.stat label{font-size:0.8rem;opacity:0.8;font-weight:400}
+
+/* ---- AD SLOTS ---- */
+.ad-slot{background:var(--bg2);border:1px dashed var(--border2);border-radius:var(--radius-sm);height:90px;display:flex;align-items:center;justify-content:center;margin:1.5rem 0;font-size:0.72rem;color:var(--text3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.1em}
+.ad-slot-wide{height:120px}
+.ad-slot-sidebar{height:280px;margin-top:1.5rem}
+
+/* ---- SECTIONS ---- */
+.section{padding:3.5rem 0}
+.salary-preview{background:var(--bg2)}
+.section-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;gap:1rem}
+.section-title{font-size:1.5rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:0.25rem}
+.section-sub{color:var(--text2);font-size:0.9rem}
+
+/* ---- JOB CARDS GRID ---- */
+.jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem}
+.job-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;cursor:pointer;transition:all 0.2s;position:relative}
+.job-card:hover{border-color:var(--primary);box-shadow:var(--card-shadow-hover);transform:translateY(-2px)}
+.job-card.destacado{border-color:#fbbf24;border-width:1.5px}
+.job-card.destacado::before{content:'⭐ Destacado';position:absolute;top:-1px;right:12px;background:#fbbf24;color:#78350f;font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:0 0 6px 6px;letter-spacing:0.05em}
+.job-logo{width:44px;height:44px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.job-top{display:flex;gap:12px;margin-bottom:0.75rem;align-items:flex-start}
+.job-info{flex:1;min-width:0}
+.job-title{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-company{font-size:0.82rem;color:var(--text2);font-weight:500}
+.job-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:0.75rem}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:0.73rem;font-weight:600}
+.badge-city{background:var(--bg2);color:var(--text2);border:1px solid var(--border)}
+.badge-modal{background:var(--primary-light);color:var(--primary);border:1px solid #bfdbfe}
+.badge-modal.remoto{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.badge-tipo{background:var(--bg2);color:var(--text2);border:1px solid var(--border)}
+.job-salary{font-size:0.9rem;font-weight:700;color:var(--accent);margin-bottom:0.75rem}
+.job-footer{display:flex;align-items:center;justify-content:space-between}
+.job-date{font-size:0.75rem;color:var(--text3)}
+.fav-btn{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:4px;border-radius:6px;transition:transform 0.15s;line-height:1}
+.fav-btn:hover{transform:scale(1.2)}
+.fav-btn.active{filter:drop-shadow(0 0 3px rgba(220,38,38,0.4))}
+
+/* ---- SALARY CARDS ---- */
+.salary-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.salary-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem}
+.salary-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.salary-prof{font-size:0.9rem;font-weight:700}
+.salary-sector-tag{font-size:0.72rem;background:var(--primary-light);color:var(--primary);padding:3px 10px;border-radius:99px;font-weight:600}
+.salary-bar-wrap{margin-bottom:0.6rem}
+.salary-bar-bg{height:8px;background:var(--bg3);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.salary-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),#7c3aed);border-radius:99px;transition:width 0.6s ease}
+.salary-range{display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text3);font-family:'JetBrains Mono',monospace}
+.salary-media{font-size:1.1rem;font-weight:800;color:var(--text);font-family:'JetBrains Mono',monospace}
+.salary-media-label{font-size:0.72rem;color:var(--text3)}
+
+/* ---- SECTORS ---- */
+.sectors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0.75rem}
+.sector-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1rem;text-align:center;cursor:pointer;transition:all 0.2s}
+.sector-card:hover{border-color:var(--primary);background:var(--primary-light);transform:translateY(-2px)}
+.sector-icon{font-size:1.8rem;margin-bottom:0.5rem}
+.sector-name{font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:2px}
+.sector-count{font-size:0.72rem;color:var(--text3)}
+
+/* ---- EMPLEOS PAGE ---- */
+.page-header{padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.page-header h1{font-size:2rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:0.25rem}
+.page-header p{color:var(--text2)}
+.empleos-layout{display:grid;grid-template-columns:280px 1fr;gap:2rem;padding:2rem 1.5rem;align-items:start}
+.filters-panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;position:sticky;top:80px}
+.filters-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+.filters-header h3{font-size:0.95rem;font-weight:700}
+.reset-btn{font-size:0.78rem;color:var(--primary);background:none;border:none;cursor:pointer;font-weight:600;font-family:inherit}
+.filter-group{margin-bottom:1rem}
+.filter-group label{display:block;font-size:0.78rem;font-weight:600;color:var(--text2);margin-bottom:0.35rem;letter-spacing:0.02em}
+.filter-group input,.filter-group select{width:100%;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.875rem;font-family:inherit;color:var(--text);background:#fff;outline:none;transition:border-color 0.15s}
+.filter-group input:focus,.filter-group select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
+.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.results-header span{font-size:0.875rem;color:var(--text2);font-weight:500}
+.results-header select{padding:0.4rem 0.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.875rem;font-family:inherit;color:var(--text);background:#fff;outline:none}
+.job-list-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:0.75rem;cursor:pointer;transition:all 0.2s;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center}
+.job-list-card:hover{border-color:var(--primary);box-shadow:var(--card-shadow-hover)}
+.job-list-card.destacado{border-color:#fbbf24}
+.job-list-body{min-width:0}
+.job-list-title{font-size:0.95rem;font-weight:700;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-list-company{font-size:0.82rem;color:var(--text2);margin-bottom:0.5rem}
+.job-list-right{text-align:right;min-width:120px}
+.job-list-salary{font-size:0.95rem;font-weight:800;color:var(--accent);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.job-list-date{font-size:0.72rem;color:var(--text3)}
+
+/* PAGINATION */
+.pagination{display:flex;gap:6px;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+.page-btn{width:36px;height:36px;border-radius:var(--radius-sm);border:1px solid var(--border);background:#fff;cursor:pointer;font-size:0.875rem;font-weight:500;transition:all 0.15s;font-family:inherit}
+.page-btn:hover,.page-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* ---- SALARIOS PAGE ---- */
+.salary-search-bar{display:flex;gap:0.75rem;margin-bottom:2rem;flex-wrap:wrap}
+.salary-search-bar input{flex:1;min-width:200px;padding:0.65rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.15s}
+.salary-search-bar input:focus{border-color:var(--primary)}
+.salary-search-bar select{padding:0.65rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:0.9rem;font-family:inherit;background:#fff;outline:none}
+#salariosGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem}
+.salary-full-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.sfcard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+.sfcard-prof{font-size:1rem;font-weight:700}
+.sfcard-sector{font-size:0.72rem;background:var(--primary-light);color:var(--primary);padding:4px 12px;border-radius:99px;font-weight:600}
+.sfcard-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;margin-bottom:1rem}
+.sfcard-stat{text-align:center;background:var(--bg2);border-radius:var(--radius-sm);padding:0.75rem 0.5rem}
+.sfcard-stat .val{font-size:1rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--text)}
+.sfcard-stat .lbl{font-size:0.7rem;color:var(--text3);margin-top:2px}
+.sfcard-bar-bg{height:10px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.sfcard-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),#7c3aed);border-radius:99px}
+
+/* ---- DASHBOARD ---- */
+.dashboard-header{display:flex;align-items:center;gap:1.25rem;padding:3rem 0 2rem}
+.dashboard-avatar{width:64px;height:64px;border-radius:50%;background:var(--primary);color:#fff;font-size:1.5rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dashboard-header h1{font-size:1.75rem;font-weight:800;letter-spacing:-0.5px}
+.dashboard-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.dash-stat-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center}
+.dash-stat-card .num{font-size:2rem;font-weight:800;color:var(--primary);font-family:'JetBrains Mono',monospace}
+.dash-stat-card .lbl{font-size:0.8rem;color:var(--text2);margin-top:4px}
+.dashboard-tabs{display:flex;gap:4px;margin-bottom:1.5rem;border-bottom:1px solid var(--border);padding-bottom:0}
+.dash-tab{background:none;border:none;padding:0.7rem 1.25rem;font-size:0.875rem;font-weight:600;color:var(--text2);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:all 0.15s;font-family:inherit}
+.dash-tab:hover{color:var(--text)}
+.dash-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.dash-panel{display:none}
+.dash-panel.active{display:block}
+.empty-state{text-align:center;padding:3rem;color:var(--text2)}
+.empty-state .empty-icon{font-size:3rem;margin-bottom:1rem}
+.historial-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.85rem 1.1rem;margin-bottom:0.5rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:border-color 0.15s}
+.historial-item:hover{border-color:var(--primary)}
+.hist-q{font-weight:600;font-size:0.875rem}
+.hist-meta{font-size:0.75rem;color:var(--text3)}
+
+/* ---- JOB MODAL ---- */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px)}
+.modal{background:#fff;border-radius:var(--radius-lg);padding:2rem;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-lg{max-width:680px}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--bg2);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+.modal-close:hover{background:var(--bg3)}
+.modal-header{margin-bottom:1.5rem}
+.modal-header h2{font-size:1.3rem;font-weight:800;margin-bottom:0.25rem;letter-spacing:-0.3px}
+.modal-header p{color:var(--text2);font-size:0.875rem}
+.modal-switch{text-align:center;font-size:0.875rem;color:var(--text2);margin-top:1rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--text2);margin-bottom:0.35rem}
+.form-group input{width:100%;padding:0.65rem 0.9rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:0.95rem;font-family:inherit;outline:none;transition:border-color 0.15s}
+.form-group input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
+.form-error{background:var(--danger-light);border:1px solid #fca5a5;border-radius:var(--radius-sm);padding:0.65rem 1rem;font-size:0.875rem;color:var(--danger);margin-bottom:1rem}
+/* JOB MODAL CONTENT */
+.jm-header{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.jm-top{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem}
+.jm-logo{width:56px;height:56px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+.jm-title{font-size:1.2rem;font-weight:800;margin-bottom:4px}
+.jm-company{font-size:0.9rem;color:var(--text2);font-weight:500}
+.jm-salary{font-size:1.5rem;font-weight:800;color:var(--accent);margin:0.75rem 0;font-family:'JetBrains Mono',monospace}
+.jm-section{margin-bottom:1.25rem}
+.jm-section h4{font-size:0.82rem;font-weight:700;color:var(--text2);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:0.6rem}
+.jm-section p{font-size:0.9rem;color:var(--text2);line-height:1.7}
+.req-tags{display:flex;flex-wrap:wrap;gap:6px}
+.req-tag{background:var(--primary-light);color:var(--primary);border:1px solid #bfdbfe;border-radius:99px;padding:4px 12px;font-size:0.78rem;font-weight:600}
+.jm-actions{display:flex;gap:0.75rem;margin-top:1.5rem}
+.btn-apply{background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);padding:0.75rem 2rem;font-size:0.95rem;font-weight:700;cursor:pointer;flex:1;font-family:inherit;transition:background 0.15s}
+.btn-apply:hover{background:var(--primary-dark)}
+
+/* ---- LOADING / SKELETON ---- */
+.loading-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem}
+.skeleton-card{background:var(--bg2);border-radius:var(--radius);height:180px;animation:skeleton-pulse 1.5s ease-in-out infinite}
+@keyframes skeleton-pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.loading-spinner{text-align:center;padding:3rem;color:var(--text3);font-size:0.9rem}
+
+/* ---- TOAST ---- */
+.toast{position:fixed;bottom:2rem;right:2rem;background:#1f2937;color:#fff;padding:0.75rem 1.5rem;border-radius:var(--radius-sm);font-size:0.875rem;font-weight:500;z-index:1000;animation:toast-in 0.3s ease;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.toast.success{background:#065f46}
+.toast.error{background:#991b1b}
+@keyframes toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---- FOOTER ---- */
+.footer{background:var(--text);color:#fff;padding:3rem 0 1.5rem;margin-top:4rem}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.footer-brand .nav-logo{color:#fff!important}
+.footer-brand p{color:rgba(255,255,255,0.6);font-size:0.875rem;margin-top:0.5rem}
+.footer-links h4{font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;opacity:0.5;margin-bottom:0.75rem}
+.footer-links a{display:block;color:rgba(255,255,255,0.7);font-size:0.875rem;margin-bottom:0.4rem;text-decoration:none;transition:color 0.15s}
+.footer-links a:hover{color:#fff;text-decoration:none}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:1.25rem;color:rgba(255,255,255,0.4);font-size:0.8rem}
+
+/* ---- PAGE ROUTING ---- */
+.page{display:none}
+.page.active{display:block}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:768px){
+  .empleos-layout{grid-template-columns:1fr}
+  .filters-panel{position:static}
+  .footer-inner{grid-template-columns:1fr}
+  .jobs-grid{grid-template-columns:1fr}
+  .job-list-card{grid-template-columns:auto 1fr}
+  .job-list-right{display:none}
+  .search-box{flex-direction:column;border-radius:var(--radius)}
+  .search-divider{width:100%;height:1px}
+  .search-btn{width:100%}
+  .nav-links{display:none}
+}
